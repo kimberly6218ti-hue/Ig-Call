@@ -24,11 +24,20 @@ user_agent = (
 # === Setup Selenium WebDriver with Headless Chromium ===
 options = Options()
 options.binary_location = "/usr/bin/chromium"
-options.add_argument("--headless=new")
+options.add_argument(
+    "--headless=new"
+)
 options.add_argument("--no-sandbox")
-options.add_argument("--disable-dev-shm-usage")
+options.add_argument(
+    "--disable-dev-shm-usage"
+)
+options.add_argument("--disable-gpu")
+options.add_argument("--window-size=1280,800")
 options.add_argument(f"--user-agent={user_agent}")
-options.add_experimental_option("excludeSwitches", ["enable-automation"])
+options.add_experimental_option(
+    "excludeSwitches", ["enable-automation"]
+)
+
 
 driver = webdriver.Chrome(options=options)
 
