@@ -76,7 +76,7 @@ import threading
 
 
 def run_server():
-  server_address = ("", 10000)
+  server_address = int(os.environ.get("PORT", 10000))
   httpd = HTTPServer(
       server_address, BaseHTTPRequestHandler
   )
