@@ -25,7 +25,7 @@ user_agent = (
 
 # === Setup Selenium WebDriver ===
 options = webdriver.ChromeOptions()
-options.binary_location = "/usr/bin/google-chrome"
+options.binary_location = "/usr/bin/chromium"
 options.add_argument(f"--user-agent={user_agent}")
 options.add_argument(
     "--excludeSwitches"
