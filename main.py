@@ -9,12 +9,12 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 # === Configuration (Linux Paths) ===
-SESSION_ID = "तुम्हारी_सेशन_आईडी_यहाँ_डालें"
+SESSION_ID = "72519040676%3ABo4L0LPmiAtpjH%3A21%3AAYmoB4v-WHi0sAWs-sNgYbdmgbVcBzq0JlD6rjztKA"
 CALL_URL = "https://www.instagram.com/call/?has_video=false&ig_thread_id=YOUR_THREAD_ID"
 
 # Telegram Bot Config
-TELEGRAM_BOT_TOKEN = "तुम्हारा_telegram_bot_token"
-
+TELEGRAM_BOT_TOKEN = "9268921189:AAHprQddDzlKBWy7TYmrVWtuK9lhljaXt94"
+CHAT_ID = "7353293313"
 user_agent = (
     "Mozilla/5.0 (X11; Linux x86_64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
