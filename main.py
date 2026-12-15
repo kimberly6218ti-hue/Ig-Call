@@ -5,135 +5,183 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import threading
 import time
 import requests
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 # === Configuration (Linux Paths) ===
-SESSION_ID = "72519040676%3ABo4L0LPmiAtpjH%3A21%3AAYmq7CkyJtdxGf4Ch-RhRSWAHCmz95FEkSk0Txrjrw"
-CALL_URL = "https://www.instagram.com/call/has_video=false&ig_thread_id=YOUR_THREAD_ID"
+SESSION_ID = "तुम्हारी_सेशन_आईडी_यहाँ_डालें"
+CALL_URL = "https://www.instagram.com/call/has_video/true/"
 
 # Telegram Bot Config
-TELEGRAM_BOT_TOKEN = "9033427906:AAEi4FmXHNVZzfH1nENbvXSqJQQdI5Ow5VI"
-CHAT_ID = "7353293313"
+TELEGRAM_BOT_TOKEN = "तुम्हारा_टेलीग्राम_बॉट_टोकन"
+CHAT_ID = "तुम्हारी_चैट_आईडी"
 
 user_agent = (
-    "Mozilla/5.0 (X11; Linux x86_64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/130.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36"
 )
 
-# === Setup Selenium WebDriver with Headless Chromium ===
+# === Setup Selenium WebDriver ===
 options = webdriver.ChromeOptions()
-options.binary_location = "/usr/bin/chromium"
-options.add_argument("--headless=new")
-options.add_argument("--no-sandbox")
-options.add_argument("--disable-dev-shm-usage")
-options.add_argument("--disable-gpu")
-options.add_argument("--window-size=1280,800")
+options.binary_location = "/usr/bin/google-chrome"
 options.add_argument(f"--user-agent={user_agent}")
-options.add_experimental_option("excludeSwitches", ["enable-automation"])
+options.add_argument(
+    "--excludeSwitches"
+)  # Remove automation indicator
 
 driver = webdriver.Chrome(options=options)
 
+
 # === Login with Session ID ===
 driver.get("https://www.instagram.com/")
-driver.add_cookie({"name": "sessionid", "value": SESSION_ID, "domain": ".instagram.com"})
+driver.add_cookie(
+    {"name": "sessionid", "value": SESSION_ID, "domain": ".instagram.com"}
+)
 driver.refresh()
-time.sleep(3)
+time.sleep(3)  # Wait for cookie login
 
-# === Navigate to call ===
+
+# === Navigate to the call ===
 driver.get(CALL_URL)
 
 try:
-    # Step 1: Click "Start call" button
-    start_call_button = WebDriverWait(driver, 20).until(
-        EC.element_to_be_clickable((By.XPATH, "//span[text()='Start call']"))
+    # === Step 1: Click "Start Call" ===
+    start_call_button = WebDriverWait(driver, 30).until(
+        EC.element_to_be_clickable(
+            (By.XPATH, "//span[text()='Start call']")
+        )
     )
     start_call_button.click()
-    print("[✓] Call started. Waiting for redirect...")
+    print("[✔] Call started. Waiting for receiver...")
 
-    # Step 2: Wait for Instagram to redirect with call session data
-    WebDriverWait(driver, 30).until(lambda d: "server_info_data=" in d.current_url)
-    print("[✓] Redirected to call URL.")
-
-    # Step 3: Wait until the +1 participant indicator appears
-    WebDriverWait(driver, 60).until(
-        EC.presence_of_element_located((By.XPATH, "//div[contains(text(), '+1')]"))
+    # === Step 2: Wait for Receiver ===
+    WebDriverWait(driver, 30).until(
+        lambda d: "server_info_..."
+        in d.page_source  # Adjust indicator as needed
     )
-    print("[✓] Receiver joined! Telegram bot active.")
-except Exception as e:
-    print(f"[!] Setup error: {e}")
+    print("[✔] Receiver joined! Audio ready.")
 
-# === HTTP Server for Render Health Check ===
-def run_server():
-    server_address = ("", int(os.environ.get("PORT", 10000)))
-    httpd = HTTPServer(server_address, BaseHTTPRequestHandler)
-    httpd.serve_forever()
+except Exception as call_err:
+    print(f"[!] Call automation issue: {call_err}")
 
-threading.Thread(target=run_server, daemon=True).start()
 
-# === Telegram Bot & VN Playback Loop ===
+# === Step 3: Telegram Bot & VN Player ===
 volume = 100
 last_update_id = 0
 audio_process = None
 
 while True:
     try:
-        url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates?offset={last_update_id + 1}"
-        response = requests.get(url, timeout=10).json()
+        # Poll Telegram Updates
+        url = (
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/"
+            f"getUpdates?offset={last_update_id + 1}"
+        )
+        response = requests.get(url).json()
 
-        if response.get("ok") and response.get("result"):
+        if response.get("ok") and response["result"]:
             for update in response["result"]:
                 last_update_id = update["update_id"]
                 msg = update.get("message", {})
 
+                # Handle Text Commands
                 if "text" in msg:
-                    text = msg["text"]
-                    if text.startswith("/vol"):
+                    text = msg.get("text", "")
+                    if text == "/ping":
+                        requests.post(
+                            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/"
+                            "sendMessage",
+                            data={
+                                "chat_id": CHAT_ID,
+                                "text": "Pong! Ready for calls.",
+                            },
+                        )
+                    elif text.endswith("%"):
+                        # Volume control
                         try:
-                            volume = int(text.split(" ")[1])
-                            print(f"[✓] Volume updated to {volume}%")
+                            volume = int(text.replace("%", "").strip())
+                            if audio_process:
+                                audio_process.terminate()  # Replay with new volume
+                                audio_process = subprocess.Popen(
+                                    [
+                                        "mpv",
+                                        "--no-video",
+                                        f"--quiet",
+                                        "--no-terminal",
+                                        f"--volume={volume}",
+                                        "--loop-file=no",
+                                        saved_path,
+                                    ]
+                                )
+                            requests.post(
+                                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/"
+                                "sendMessage",
+                                data={
+                                    "chat_id": CHAT_ID,
+                                    "text": f"Volume set to {volume}%.",
+                                },
+                            )
                         except ValueError:
                             pass
 
-                    elif text == "/ping":
-                        requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Pong!"})
-
-                    elif text == "/call":
-                        driver.get(CALL_URL)
-                        requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Call URL opened!"})
-
+                # Handle Voice Notes (VN)
                 elif "voice" in msg:
                     file_id = msg["voice"]["file_id"]
-                    file_info = requests.get(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getFile?file_id={file_id}").json()
-                    file_path = file_info["result"]["file_path"]
+                    file_info_url = (
+                        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/"
+                        f"getFile?file_id={file_id}"
+                    )
+                    file_path = requests.get(file_info_url).json()["result"][
+                        "file_path"
+                    ]
+                    download_url = (
+                        f"https://api.telegram.org/file/bot{TELEGRAM_BOT_TOKEN}/"
+                        f"{file_path}"
+                    )
 
-                    download_url = f"https://api.telegram.org/file/bot{TELEGRAM_BOT_TOKEN}/{file_path}"
                     audio_data = requests.get(download_url).content
-
-                    saved_path = "/tmp/temp_vn.ogg"
+                    saved_path = f"/tmp/{file_id}.ogg"
                     with open(saved_path, "wb") as f:
                         f.write(audio_data)
 
-                    print(f"[✓] VN downloaded. Playing at volume {volume}%...")
+                    print(f"[✔] VN downloaded: {saved_path}")
 
-                    if audio_process and audio_process.poll() is None:
+                    if audio_process:
                         audio_process.terminate()
 
-                    audio_process = subprocess.Popen([
-                        "mpv",
-                        "--no-video",
-                        "--quiet",
-                        "--no-terminal",
-                        "--vo=null",
-                        f"--volume={volume}",
-                        "--loop-file=no",
-                        saved_path
-                    ])
+                    # Play VN via mpv using volume
+                    audio_process = subprocess.Popen(
+                        [
+                            "mpv",
+                            "--no-video",
+                            "--quiet",
+                            "--no-terminal",
+                            f"--volume={volume}",
+                            "--loop-file=no",
+                            saved_path,
+                        ]
+                    )
 
     except Exception as bot_err:
         print(f"[!] Telegram Loop Error: {bot_err}")
-        time.sleep(1)
-    
+    time.sleep(1)
+
+
+# === Step 4: Render Health Check Server ===
+class HealthCheckHandler(BaseHTTPRequestHandler):
+
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"OK")
+
+
+def start_server():
+    server = HTTPServer(("0.0.0.0", 8080), HealthCheckHandler)
+    server.serve_forever()
+
+
+threading.Thread(target=start_server, daemon=True).start()
+                            
