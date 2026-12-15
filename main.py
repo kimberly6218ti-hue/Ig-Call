@@ -128,5 +128,23 @@ try:
 
 except Exception as e:
     print("[!] Error occurred:", e)
-    
+    from http.server import (
+    BaseHTTPRequestHandler,
+    HTTPServer,
+)
+import threading
+
+
+def run_server():
+  server_address = ("", 10000)
+  httpd = HTTPServer(
+      server_address, BaseHTTPRequestHandler
+  )
+  httpd.serve_forever()
+
+
+threading.Thread(
+    target=run_server, daemon=True
+).start()
+
     
