@@ -15,7 +15,7 @@ SESSION_ID = "72519040676%3ABo4L0LPmiAtpjH%3A21%3AAYmoB4v-WHi0sAWs-sNgYbdmgbVcBz
 CALL_URL = "https://www.instagram.com/call/has_video=false&ig_thread_id=YOUR_THREAD_ID"
 
 # Telegram Bot Config
-TELEGRAM_BOT_TOKEN = "9268921189:AAHprQddDzlKBWy7TYmrVWtuK9lhljaXt94"
+TELEGRAM_BOT_TOKEN = "9033427906:AAEi4FmXHNVZzfH1nENbvXSqJQQdI5Ow5VI"
 CHAT_ID = "7353293313"
 
 user_agent = (
