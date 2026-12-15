@@ -97,6 +97,12 @@ while True:
                             print(f"[✓] Volume updated to {volume}%")
                         except ValueError:
                             pass
+                 elif text == "/ping":
+    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Pong!"})
+
+elif text == "/call":
+    driver.get(CALL_URL)
+    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Call URL opened!"})
 
                 elif "voice" in msg:
                     file_id = msg["voice"]["file_id"]
