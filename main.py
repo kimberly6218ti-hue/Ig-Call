@@ -50,7 +50,6 @@ time.sleep(3)
 # Navigate to call
 driver.get(CALL_URL)
 
-try:
     # Step 1: Click "Start call" button
     start_call_button = WebDriverWait(driver, 20).until(
         EC.element_to_be_clickable((By.XPATH, "//span[text()='Start call']/ancestor::div[@role='button']"))
