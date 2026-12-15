@@ -1,17 +1,17 @@
 import os
+import sys
 import subprocess
-import time
-import requests
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import threading
+import time
+import requests
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 # === Configuration (Linux Paths) ===
-SESSION_ID = "72519040676%3ABo4L0LPmiAtpjH%3A21%3AAYmoB4v-WHi0sAWs-sNgYbdmgbVcBzq0JlD6rjztKA"
+SESSION_ID = "72519040676%3ABo4L0LPmiAtpjH%3A21%3AAYmq7CkyJtdxGf4Ch-RhRSWAHCmz95FEkSk0Txrjrw"
 CALL_URL = "https://www.instagram.com/call/has_video=false&ig_thread_id=YOUR_THREAD_ID"
 
 # Telegram Bot Config
@@ -25,7 +25,7 @@ user_agent = (
 )
 
 # === Setup Selenium WebDriver with Headless Chromium ===
-options = Options()
+options = webdriver.ChromeOptions()
 options.binary_location = "/usr/bin/chromium"
 options.add_argument("--headless=new")
 options.add_argument("--no-sandbox")
@@ -97,12 +97,13 @@ while True:
                             print(f"[✓] Volume updated to {volume}%")
                         except ValueError:
                             pass
-                 elif text == "/ping":
-    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Pong!"})
 
-        elif text == "/call":
-            driver.get(CALL_URL)
-    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Call URL opened!"})
+                    elif text == "/ping":
+                        requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Pong!"})
+
+                    elif text == "/call":
+                        driver.get(CALL_URL)
+                        requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": "Call URL opened!"})
 
                 elif "voice" in msg:
                     file_id = msg["voice"]["file_id"]
@@ -135,4 +136,4 @@ while True:
     except Exception as bot_err:
         print(f"[!] Telegram Loop Error: {bot_err}")
         time.sleep(1)
-        
+    
