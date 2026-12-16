@@ -1259,8 +1259,8 @@ def handle_command(raw_text: str) -> None:
     elif cmd == "ping":
         send_gc_message(
             f"⚡🔥 𝐕𝐄𝐄𝐑 PONG! BOT ONLINE 🔥⚡\n"
-            f"👑 DEV: @{OWNER_USERNAME}\n"
-            f"🔊 VOL: {current_volume}% | 📞 CALL: {'LIVE' if is_call_active else 'OFF'} | 🤖 AI: {'ON' if get_thre            f"🔊 VOL: {current_volume}% | 📞 CALL: {'LIVE' if is_call_active else 'OFF'} | 🤖 AI: {'ON' if get_thread_id() in ai_enabled_threads else 'OFF'}"
+            f"👑 DEV: @{OWNER_USERNAME}\n"          
+            f"🔊 VOL: {current_volume}% | 📞 CALL: {'LIVE' if is_call_active else 'OFF'} |  AI: {'ON' if get_thread_id() in ai_enabled_threads else 'OFF'}"
         )
 
     elif cmd == "status":
