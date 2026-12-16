@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 # =====================================================================
 SESSION_ID = os.getenv(
     "SESSION_ID",
-    "80440208283%3Aw6GBb5zlWXnnOD%3A7%3AAYk9pKp0mnvtvCdkXf5dDTk5LVtcLNC4Tz_AQJotYQ",
+    "80440208283%3AlPmzDvaRSFcQdw%3A0%3AAYlyZ1ChVqe6Bij3LqaMfp-PmhTKQRow_zZQfE8Fxw",
 ).strip()
 
 # ONLY usernames listed line by line below (without '@', lowercase) can use commands or AI.
