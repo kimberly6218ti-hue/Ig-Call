@@ -684,7 +684,7 @@ def connect_and_open_gc(thread_id: str = None) -> None:
                 "domain": ".instagram.com"},
         ]
         )
- def _focus_input_safely(box) -> None:
+def _focus_input_safely(box) -> None:
     dismiss_popups(page)
     try:
         box.scroll_into_view_if_needed(timeout=1000)
