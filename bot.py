@@ -787,6 +787,7 @@ def get_latest_gc_message_with_sender():
                         const aria = (ancestor.getAttribute("aria-label") || "").trim();
                         const m = aria.match(/(?:from|by|sent by)\\s+@?([a-zA-Z0-9._]+)/i);
                         if (m) {
+                        const img = ancestor.querySelector('img'); if (img && img.getAttribute('alt')) { sender = img.getAttribute('alt').split("'")[0].toLowerCase(); }
                             sender = m[1].toLowerCase();
                             break;
                         }
