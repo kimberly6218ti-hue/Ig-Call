@@ -31,7 +31,7 @@ ALLOWED_USERNAMES = {
     if u and u.strip()
 }
 
-OWNER_USERNAME = os.getenv("OWNER_USERNAME", "itzalone5106").strip().lstrip("@").lower()
+
 BOT_MENTION_TAG = os.getenv("BOT_MENTION_TAG", "𝐕𝐄𝐄𝐑").strip().lstrip("@").lower()
 
 GC_THREAD_IDS = [
