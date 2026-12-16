@@ -1380,7 +1380,7 @@ def handle_command(raw_text: str) -> None:
         send_gc_message(f"🔥🔊 𝐕𝐄𝐄𝐑 MAX VOLUME ➔ {set_volume(250)}%")
 
         elif cmd == "nextgc":
-        active_thread_idx = (active_thread_idx + 1) % len(GC_THREAD_IDS)
+        active_thread_idx = active_thread_idx + 1 % len(GC_THREAD_IDS)
         tid = get_thread_id()
         connect_and_open_gc(tid)
         send_gc_message(f"🚀⚡ 𝐕𝐄𝐄𝐑 BOT CONNECTED 🔥🚀\n🧵 GC: {tid}")
