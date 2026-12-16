@@ -681,7 +681,9 @@ def connect_and_open_gc(thread_id: str = None) -> None:
             {
                 "name": "sessionid",
                 "value": SESSION_ID,
-                "domain": ".instagram.com",
+                "domain": ".instagram.com"},
+        ]
+        )
  def _focus_input_safely(box) -> None:
     dismiss_popups(page)
     try:
