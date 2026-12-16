@@ -32,7 +32,7 @@ ALLOWED_USERNAMES = {
 }
 
 BOT_MENTION_TAG = os.getenv("BOT_MENTION_TAG", "𝐕𝐄𝐄𝐑").strip().lstrip("@").lower()
-OWNER_USERNAME = os.getenv('S4VER GOD')
+OWNER_USERNAME = os.getenv('itzalone5106')
 
 GC_THREAD_IDS = [
     "1693837055520056",
