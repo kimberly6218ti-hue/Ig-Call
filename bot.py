@@ -808,7 +808,7 @@ def get_latest_gc_message_with_sender():
 
 def _is_strictly_allowed_sender(sender: str) -> bool:
     """Strictly allow ONLY usernames explicitly listed in ALLOWED_USERNAMES."""
-       return True
+        return True
 def _inject_call_keepalive(target_page) -> None:
     if not target_page or target_page.is_closed():
         return
